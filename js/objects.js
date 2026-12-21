@@ -21,8 +21,8 @@
 // unlisted: kept out of Results and the counts, but still found by search (the command palette) and opened by link.
 // azimuth: an Urbit ID ('star' | 'planet'): listed in the rail's Azimuth IDs panel instead of Results (and its count),
 // with the same live line; search, links, the idle tour and the featured cards still find it. Its header has a
-// SHIP switch: on, the preview loads the ship itself (Landscape, behind its own +code login) in place of its relay
-// page; remembered per ship in this browser (the idle tour always shows the relay).
+// SHIP switch: on, the preview loads the ship itself (shipPath on its host, else Landscape behind its own +code
+// login) in place of its relay page; remembered per ship in this browser (the idle tour always shows the relay).
 // It can still be opened by link (/#key), the command palette and the idle tour; while it's showing, its parent's
 // row stays lit and the header offers a way back.
 // Links: /#key selects an object, /#key/part also takes its page to a part of it (a card or section the page
@@ -61,7 +61,7 @@ const OBJECTS = [
     { key: 'live-github', onHost: true, name: 'GitHub', url: 'https://github.com/itstylerirl', type: 'live', dossier: 'github', icon: '/assets/object-icons/live-github.svg', desc: 'a year of contributions, with streaks and active days', screen: 'Commit Feed', tag: 'commits, streaks + green squares' },
     { key: 'live-reminet', onHost: true, name: 'RemiNET', url: 'https://remilia.net/~tyler', type: 'live', dossier: 'reminet', icon: '/assets/remilianet-symbol.svg', desc: 'social credit, frens, views, beetles and pokes on remilia.net', screen: 'Credit Feed', tag: 'social credit, frens + beetles' },
     { key: 'nosfyl', azimuth: 'star', name: '~nosfyl', url: 'https://nosfyl.tylerirl.com', page: '/pages/nosfyl.html', embed: true, type: 'external', icon: '/assets/object-icons/nosfyl.webp', desc: 'urbit star', screen: 'Star Relay', tag: 'urbit star · the galaxy\'s middle child' },
-    { key: 'raddem', azimuth: 'planet', name: '~raddem-tidwyt', url: 'https://urbit.tylerirl.com', page: '/pages/raddem.html', embed: true, type: 'external', icon: '/assets/object-icons/raddem.webp', desc: 'urbit planet', screen: 'Planet Relay', tag: 'urbit planet · home ship' },
+    { key: 'raddem', azimuth: 'planet', name: '~raddem-tidwyt', url: 'https://urbit.tylerirl.com', shipPath: '/', page: '/pages/raddem.html', embed: true, type: 'external', icon: '/assets/object-icons/raddem.webp', desc: 'urbit planet', screen: 'Planet Relay', tag: 'urbit planet · home ship' },
     { key: 'guest-book', name: 'Guest Book', url: '/pages/guest-book.html', type: 'page', workspace: true, embed: true, icon: '/assets/object-icons/guest-book.webp', desc: 'leave a message and connect via urbit', screen: 'Comms Relay', tag: 'sign the book · uplink via urbit' }
 ];
 
@@ -259,7 +259,7 @@ const FEATURED = [
     const shipView = new Set();
     try { (JSON.parse(localStorage.getItem(SHIP_KEY)) || []).forEach((k) => shipView.add(k)); } catch (_) {}
     const shipOn = (o) => !!o.azimuth && shipView.has(o.key) && !ambient;
-    const shipUrl = (o) => o.url.replace(/\/$/, '') + '/apps/landscape/';
+    const shipUrl = (o) => o.url.replace(/\/$/, '') + (o.shipPath || '/apps/landscape/');
     function setShip(o, on) {
         if (on) shipView.add(o.key); else shipView.delete(o.key);
         try { localStorage.setItem(SHIP_KEY, JSON.stringify([...shipView])); } catch (_) {}
