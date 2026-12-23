@@ -37,17 +37,17 @@
             // Apps distributed from this ship (the Apps card), most important first: desk, accent (r, g, b), what it
             // is in a few words and in full, its repo; its screenshot is assets/urbit-apps/shots/<desk>.webp
             apps: [
-                { desk: 'vantage', tone: '139, 233, 253', kind: 'desktop environment', name: 'Vantage', icon: '/assets/urbit-apps/vantage.webp', repo: 'https://github.com/itsTylerIRL/vantage',
+                { desk: 'vantage', tone: '139, 233, 253', kind: 'desktop environment', name: 'Vantage', icon: '/assets/urbit-apps/vantage.webp', repo: 'https://github.com/nosfyl/vantage',
                     desc: 'A desktop environment for your ship: apps in windows you can snap and pop out, a launcher, taskbar and tray, widgets, a built-in messenger, and an inspector for every desk.' },
-                { desk: 'shortwave', tone: '255, 106, 61', kind: 'self-hosted soundcloud', name: 'Shortwave', icon: '/assets/urbit-apps/shortwave.webp', repo: 'https://github.com/itsTylerIRL/shortwave',
+                { desk: 'shortwave', tone: '255, 106, 61', kind: 'self-hosted soundcloud', name: 'Shortwave', icon: '/assets/urbit-apps/shortwave.webp', repo: 'https://github.com/nosfyl/shortwave',
                     desc: 'A self-hosted SoundCloud: share music from your own ship and S3 bucket, tune in to other ships, make playlists and leave comments right on the waveform.' },
-                { desk: 'sextant', tone: '255, 184, 108', kind: 'azimuth network explorer', name: 'Sextant', icon: '/assets/urbit-apps/sextant.webp', repo: 'https://github.com/itsTylerIRL/sextant',
+                { desk: 'sextant', tone: '255, 184, 108', kind: 'azimuth network explorer', name: 'Sextant', icon: '/assets/urbit-apps/sextant.webp', repo: 'https://github.com/nosfyl/sextant',
                     desc: 'A live map of the Urbit network: every galaxy, star and planet drawn under the ship that sponsors it right now, with pals, connection checks and the apps each ship publishes.' },
-                { desk: 'drift', tone: '150, 140, 255', kind: 'urbit screensavers', name: 'Drift', icon: '/assets/urbit-apps/drift.webp', repo: 'https://github.com/itsTylerIRL/drift',
+                { desk: 'drift', tone: '150, 140, 255', kind: 'urbit screensavers', name: 'Drift', icon: '/assets/urbit-apps/drift.webp', repo: 'https://github.com/nosfyl/drift',
                     desc: 'Screensavers for your ship: warp fields, nebula shaders, sigil kaleidoscopes, @p rain and more, all drawn live in the browser.' },
-                { desk: 'chibi', tone: '255, 222, 23', kind: 'remilia nft market monitor', name: 'Chibi', icon: '/assets/urbit-apps/chibi.webp', repo: 'https://github.com/itsTylerIRL/chibi',
+                { desk: 'chibi', tone: '255, 222, 23', kind: 'remilia nft market monitor', name: 'Chibi', icon: '/assets/urbit-apps/chibi.webp', repo: 'https://github.com/nosfyl/chibi',
                     desc: 'Live on-chain activity for Remilia collections (Milady, Remilio, Radbro, Schizo, YAYO): sales with real prices, Blend loans, transfers, and which Urbit IDs are trading.' },
-                { desk: 'iron', tone: '189, 147, 249', kind: 'dumbbell workout advisor', name: 'Iron', icon: '/assets/urbit-apps/iron.webp', repo: 'https://github.com/itsTylerIRL/iron',
+                { desk: 'iron', tone: '189, 147, 249', kind: 'dumbbell workout advisor', name: 'Iron', icon: '/assets/urbit-apps/iron.webp', repo: 'https://github.com/nosfyl/iron',
                     desc: 'A dumbbell workout tracker: one pair of adjustable dumbbells, a 5-day split that cycles, move guides, progress charts, streaks and bodyweight.' }
             ]
         }
