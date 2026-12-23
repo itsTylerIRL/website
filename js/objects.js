@@ -23,6 +23,9 @@
 // with the same live line; search, links, the idle tour and the featured cards still find it. Its header has a
 // SHIP switch: on, the preview loads the ship itself (shipPath on its host, else Landscape behind its own +code
 // login) in place of its relay page; remembered per ship in this browser (the idle tour always shows the relay).
+// shipFull: the ship's screen has its own title and tray bars (%vantage), so in ship view it takes the whole main
+// panel: the object header and the preview's title bar step aside and the SHIP switch moves to the top bar.
+// explorer: true lists an Urbit ID in Results as well.
 // It can still be opened by link (/#key), the command palette and the idle tour; while it's showing, its parent's
 // row stays lit and the header offers a way back.
 // Links: /#key selects an object, /#key/part also takes its page to a part of it (a card or section the page
@@ -30,7 +33,7 @@
 const OBJECTS = [
     { key: 'home', name: 'Tyler (in real life)', url: '/', type: 'page', workspace: true, icon: '/assets/object-icons/vip.webp', desc: 'home base: welcome to my personal website', tag: 'you are here · home base' },
     { key: 'likes', name: 'Things I Like', url: '/pages/likes.html', type: 'collection', workspace: true, embed: true, icon: '/assets/object-icons/likes-full.webp', desc: 'crypto, tech and fun, catalogued around a 3D icon cloud', screen: 'Signal Cloud', tag: 'a spinning cloud of good taste' },
-    { key: 'deepdish', name: 'DeepDish', url: '/pages/deepdish.html', type: 'program', workspace: true, embed: true, icon: '/assets/object-icons/deepdish-rack.webp', desc: 'the homelab: a custom-built machine and what\'s built on it, OCS, TOP, RADactedBot and RadGotchi, five games (the cancel is coming, the network is growing, DigiFlip, Jet and Middle Management) and the Urbit apps %sextant, %chibi and %iron', screen: 'Rack Directory', tag: 'the homelab' },
+    { key: 'deepdish', name: 'DeepDish', url: '/pages/deepdish.html', type: 'program', workspace: true, embed: true, icon: '/assets/object-icons/deepdish-rack.webp', desc: 'the homelab: a custom-built machine and what\'s built on it, OCS, TOP, RADactedBot and RadGotchi, five games (the cancel is coming, the network is growing, DigiFlip, Jet and Middle Management) and the Urbit apps %vantage, %shortwave, %sextant, %drift, %chibi and %iron', screen: 'Rack Directory', tag: 'the homelab' },
     { key: 'gallery', name: 'NFT Gallery', url: '/pages/gallery.html', type: 'collection', workspace: true, embed: true, icon: '/assets/object-icons/oh-ive-seen.webp', desc: 'non fungible tylers: PFPs, schizoposters and remilia pieces with a zoomable viewer', screen: 'Vault Viewer', tag: 'pfps, schizoposters + remilia · zoom in close' },
     { key: 'cancel', name: 'the cancel is coming', url: 'https://cancel.tylerirl.com', page: '/pages/cancel.html', embed: true, type: 'external', icon: '/assets/object-icons/cancel.webp', desc: 'neochibi roguelite autobattler, with its companion idle clicker the network is growing: crowns, hall of fame, runs and both games\' leaderboards', screen: 'Crown Uplink', tag: 'neochibi roguelite · fight for the crown' },
     { key: 'network', hidden: true, name: 'the network is growing', url: 'https://clicker.tylerirl.com', type: 'external', icon: '/assets/object-icons/network.webp', desc: 'neochibi idle clicker, sibling to the cancel is coming', screen: 'Clicker Uplink', tag: 'click, grow, repeat · it never stops growing' }, // now a section of the cancel's page
@@ -60,8 +63,8 @@ const OBJECTS = [
     { key: 'live-x', onHost: true, name: 'X', url: 'https://x.com/itsTylerIRL', type: 'live', dossier: 'x', icon: '/assets/object-icons/live-x.svg', desc: 'the latest post, with followers and post counts', screen: 'Broadcast Feed', tag: 'posting through it' },
     { key: 'live-github', onHost: true, name: 'GitHub', url: 'https://github.com/itstylerirl', type: 'live', dossier: 'github', icon: '/assets/object-icons/live-github.svg', desc: 'a year of contributions, with streaks and active days', screen: 'Commit Feed', tag: 'commits, streaks + green squares' },
     { key: 'live-reminet', onHost: true, name: 'RemiNET', url: 'https://remilia.net/~tyler', type: 'live', dossier: 'reminet', icon: '/assets/remilianet-symbol.svg', desc: 'social credit, frens, views, beetles and pokes on remilia.net', screen: 'Credit Feed', tag: 'social credit, frens + beetles' },
-    { key: 'nosfyl', azimuth: 'star', name: '~nosfyl', url: 'https://nosfyl.tylerirl.com', page: '/pages/nosfyl.html', embed: true, type: 'external', icon: '/assets/object-icons/nosfyl.webp', desc: 'urbit star', screen: 'Star Relay', tag: 'urbit star · the galaxy\'s middle child' },
-    { key: 'raddem', azimuth: 'planet', name: '~raddem-tidwyt', url: 'https://urbit.tylerirl.com', shipPath: '/', page: '/pages/raddem.html', embed: true, type: 'external', icon: '/assets/object-icons/raddem.webp', desc: 'urbit planet', screen: 'Planet Relay', tag: 'urbit planet · home ship' },
+    { key: 'nosfyl', azimuth: 'star', explorer: true, name: '~nosfyl', url: 'https://nosfyl.tylerirl.com', page: '/pages/nosfyl.html', embed: true, type: 'external', icon: '/assets/object-icons/nosfyl.webp', desc: 'urbit star', screen: 'Star Relay', tag: 'urbit star · the galaxy\'s middle child' },
+    { key: 'raddem', azimuth: 'planet', name: '~raddem-tidwyt', url: 'https://urbit.tylerirl.com', shipPath: '/', shipFull: true, page: '/pages/raddem.html', embed: true, type: 'external', icon: '/assets/object-icons/raddem.webp', desc: 'urbit planet', screen: 'Planet Relay', tag: 'urbit planet · home ship' },
     { key: 'guest-book', name: 'Guest Book', url: '/pages/guest-book.html', type: 'page', workspace: true, embed: true, icon: '/assets/object-icons/guest-book.webp', desc: 'leave a message and connect via urbit', screen: 'Comms Relay', tag: 'sign the book · uplink via urbit' }
 ];
 
@@ -114,6 +117,8 @@ const FEATURED = [
         crumb: document.getElementById('g-crumb'),
         crumbType: document.getElementById('g-crumb-type'),
         preview: document.getElementById('g-preview'),
+        shipExit: document.getElementById('g-ship-exit'), // the SHIP switch in the top bar (OBJECTS shipFull)
+        shipFs: document.getElementById('g-ship-fs'), // and its FULL SCREEN button (hidden where the browser can't)
         previewTitle: document.getElementById('g-preview-title'),
         featured: document.getElementById('g-featured'),
         screen: document.getElementById('g-preview-screen'),
@@ -156,7 +161,7 @@ const FEATURED = [
         viewed.length = Math.min(viewed.length, HISTORY_MAX);
     } catch (_) {}
 
-    const listed = objects.filter((o) => !o.parent && !o.onHost && !o.unlisted && !o.azimuth);
+    const listed = objects.filter((o) => !o.parent && !o.onHost && !o.unlisted && (!o.azimuth || o.explorer));
     const ships = objects.filter((o) => o.azimuth); // the Azimuth IDs panel
     const visible = () => listed; // the Object Explorer lists everything listed (it once had a filter by type)
     const parentOf = (o) => o && o.parent ? objects.find((x) => x.key === o.parent) : null;
@@ -265,7 +270,15 @@ const FEATURED = [
         try { localStorage.setItem(SHIP_KEY, JSON.stringify([...shipView])); } catch (_) {}
         renderHeader(o);
         renderPreview(o);
+        // The switch may have moved between the header and the top bar: keep the keyboard on it
+        (els.shipExit && !els.shipExit.hidden ? els.shipExit : header.querySelector('[data-ship]'))?.focus({ preventScroll: true });
     }
+    // Full screen: the same frame, so the ship keeps its session and open windows; the browser's own Esc leaves it
+    // (this page never sees the keys while the ship has the keyboard)
+    els.shipFs?.addEventListener('click', async () => {
+        try { await els.preview.requestFullscreen(); embedEl?.focus(); } catch (_) {}
+    });
+    els.shipExit?.addEventListener('click', () => { if (current) setShip(current, false); });
     function renderHeader(o) {
         const list = visible();
         const parent = parentOf(o);
@@ -420,6 +433,11 @@ const FEATURED = [
         const ship = shipOn(o);
         const embed = ship || embeds(o);
         els.preview.classList.toggle('is-ship', ship);
+        const full = ship && !!o.shipFull;
+        document.getElementById('gotham').classList.toggle('is-ship-full', full);
+        if (els.shipExit) els.shipExit.hidden = !full;
+        if (els.shipFs) els.shipFs.hidden = !full || !document.fullscreenEnabled;
+        if (!ship && document.fullscreenElement === els.preview) document.exitFullscreen();
         if (embed) {
             els.preview.classList.add('is-embed');
             els.screen.classList.add('is-embed');
@@ -476,7 +494,7 @@ const FEATURED = [
             if (ship) {
                 // The ship's own pages, from its own host: its login cookie is same-site with tylerirl.com, so a
                 // session from another tab carries over. Nothing is handed over to the columns (it has no TirlEmbed).
-                frame.allow = 'clipboard-write';
+                frame.allow = 'clipboard-write; fullscreen';
                 embedStatus = `SHIP · ${o.host.toUpperCase()}`;
             }
             if (embed) {
@@ -1485,6 +1503,8 @@ const FEATURED = [
         // (js/landing.js): its tour would cycle previews in the hidden workspace. Leaving the landing takes input,
         // so the 90 s idle clock starts fresh in the workspace.
         const cls = document.documentElement.classList;
+        // Input inside a ship's own page never reaches this one: while it has the keyboard or the screen, you're not idle
+        if (current && shipOn(current) && (document.fullscreenElement || document.activeElement === embedEl)) { lastInput = Date.now(); return; }
         if (!ambient && !document.hidden && Date.now() - lastInput > AMBIENT_AFTER && !cls.contains('sys-no-ambient') && !cls.contains('landing')) enterAmbient();
     }, 1000);
     document.addEventListener('visibilitychange', () => {

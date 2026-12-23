@@ -34,13 +34,20 @@
                 { glyph: '✦', name: 'Star', desc: 'one of ~65k: can spawn planets and helps route the network', href: 'https://network.urbit.org/' },
                 { glyph: '⇄', name: 'StarTram relay', desc: 'reached at nosfyl.tylerirl.com through Native Planet’s hosted relay', href: 'https://nosfyl.tylerirl.com' }
             ],
-            // Apps distributed from this ship (the Apps card): desk, what it is, its repo
+            // Apps distributed from this ship (the Apps card), most important first: desk, accent (r, g, b), what it
+            // is in a few words and in full, its repo; its screenshot is assets/urbit-apps/shots/<desk>.webp
             apps: [
-                { desk: 'sextant', name: 'Sextant', icon: '/assets/urbit-apps/sextant.webp', repo: 'https://github.com/itsTylerIRL/sextant',
+                { desk: 'vantage', tone: '139, 233, 253', kind: 'desktop environment', name: 'Vantage', icon: '/assets/urbit-apps/vantage.webp', repo: 'https://github.com/itsTylerIRL/vantage',
+                    desc: 'A desktop environment for your ship: apps in windows you can snap and pop out, a launcher, taskbar and tray, widgets, a built-in messenger, and an inspector for every desk.' },
+                { desk: 'shortwave', tone: '255, 106, 61', kind: 'self-hosted soundcloud', name: 'Shortwave', icon: '/assets/urbit-apps/shortwave.webp', repo: 'https://github.com/itsTylerIRL/shortwave',
+                    desc: 'A self-hosted SoundCloud: share music from your own ship and S3 bucket, tune in to other ships, make playlists and leave comments right on the waveform.' },
+                { desk: 'sextant', tone: '255, 184, 108', kind: 'azimuth network explorer', name: 'Sextant', icon: '/assets/urbit-apps/sextant.webp', repo: 'https://github.com/itsTylerIRL/sextant',
                     desc: 'A live map of the Urbit network: every galaxy, star and planet drawn under the ship that sponsors it right now, with pals, connection checks and the apps each ship publishes.' },
-                { desk: 'chibi', name: 'Chibi', icon: '/assets/urbit-apps/chibi.webp', repo: 'https://github.com/itsTylerIRL/chibi',
+                { desk: 'drift', tone: '150, 140, 255', kind: 'urbit screensavers', name: 'Drift', icon: '/assets/urbit-apps/drift.webp', repo: 'https://github.com/itsTylerIRL/drift',
+                    desc: 'Screensavers for your ship: warp fields, nebula shaders, sigil kaleidoscopes, @p rain and more, all drawn live in the browser.' },
+                { desk: 'chibi', tone: '255, 222, 23', kind: 'remilia nft market monitor', name: 'Chibi', icon: '/assets/urbit-apps/chibi.webp', repo: 'https://github.com/itsTylerIRL/chibi',
                     desc: 'Live on-chain activity for Remilia collections (Milady, Remilio, Radbro, Schizo, YAYO): sales with real prices, Blend loans, transfers, and which Urbit IDs are trading.' },
-                { desk: 'iron', name: 'Iron', icon: '/assets/urbit-apps/iron.webp', repo: 'https://github.com/itsTylerIRL/iron',
+                { desk: 'iron', tone: '189, 147, 249', kind: 'dumbbell workout advisor', name: 'Iron', icon: '/assets/urbit-apps/iron.webp', repo: 'https://github.com/itsTylerIRL/iron',
                     desc: 'A dumbbell workout tracker: one pair of adjustable dumbbells, a 5-day split that cycles, move guides, progress charts, streaks and bodyweight.' }
             ]
         }
@@ -81,42 +88,139 @@
             <span class="g-service-go">${ext ? '&nearr;' : '&rarr;'}</span></a></li>`;
     }).join('');
 
-    // ---------- Apps published from this ship: install line (copyable) and repo ----------
+    // ---------- Apps published from this ship: a dock of icons over a stage ----------
+    // The stage shows one app at a time: its screenshot in a window, what it is, and its install line typed into a
+    // dojo prompt. It moves on by itself until you pick one (and waits while you're pointing at it, or it's out of
+    // view); with reduced motion it stays put. %drift's window runs its warp scene live.
     const appsEl = $('s-apps');
-    if (appsEl && ship.apps) {
-        $('s-apps-meta').textContent = `${ship.apps.length} desks · |install from ${NAME}`;
-        appsEl.innerHTML = ship.apps.map((a) => {
-            const cmd = `|install ${NAME} %${a.desk}`;
-            return `<li class="g-app">
-                <img class="g-app-icon" src="${esc(a.icon)}" alt="" width="48" height="48">
-                <div class="g-app-text">
-                    <b>%${esc(a.desk)} <span>${esc(a.name)}</span></b>
-                    <p>${esc(a.desc)}</p>
-                    <div class="g-app-actions">
-                        <code class="g-app-cmd">${esc(cmd)}</code>
-                        <button type="button" class="g-btn g-app-copy" data-cmd="${esc(cmd)}" aria-label="Copy ${esc(cmd)}">COPY</button>
-                        <a class="g-btn g-app-repo" href="${esc(a.repo)}" target="_blank" rel="noopener">GITHUB &nearr;</a>
+    if (appsEl && ship.apps) (() => {
+        const STAY = 7000;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const apps = ship.apps;
+        const cmdOf = (a) => `|install ${NAME} %${a.desk}`;
+        $('s-apps-meta').textContent = `${apps.length} desks · |install from ${NAME}`;
+        appsEl.style.setProperty('--stay', `${STAY}ms`);
+        appsEl.innerHTML = `<div class="g-dockbar" role="group" aria-label="Apps">${apps.map((a, i) => `
+                <button type="button" class="g-dockapp" data-i="${i}" style="--tone: ${a.tone}">
+                    <img src="${esc(a.icon)}" alt="" width="52" height="52"><span>%${esc(a.desk)}</span><i aria-hidden="true"></i>
+                </button>`).join('')}</div>
+            <div class="g-stage">${apps.map((a, i) => `
+                <article class="g-slide" style="--tone: ${a.tone}" inert>
+                    <div class="g-slide-glow" style="background-image: url('/assets/urbit-apps/shots/${esc(a.desk)}.webp')" aria-hidden="true"></div>
+                    <a class="g-win" href="${esc(a.repo)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <span class="g-win-bar"><i></i><i></i><i></i><b>${esc(a.name)}</b></span>
+                        <span class="g-win-body"><img src="/assets/urbit-apps/shots/${esc(a.desk)}.webp" alt="" width="1200" height="750"></span>
+                    </a>
+                    <div class="g-slide-text">
+                        <small>${String(i + 1).padStart(2, '0')} / ${String(apps.length).padStart(2, '0')} &middot; ${esc(a.kind)}</small>
+                        <h3>%${esc(a.desk)}</h3>
+                        <p>${esc(a.desc)}</p>
+                        <div class="g-dojo"><span>~your-ship:dojo&gt;</span> <code class="g-app-cmd" aria-label="${esc(cmdOf(a))}">${esc(cmdOf(a))}</code></div>
+                        <div class="g-app-actions">
+                            <button type="button" class="g-btn g-app-copy" data-cmd="${esc(cmdOf(a))}" aria-label="Copy ${esc(cmdOf(a))}">COPY INSTALL</button>
+                            <a class="g-btn g-app-repo" href="${esc(a.repo)}" target="_blank" rel="noopener">GITHUB &nearr;</a>
+                        </div>
                     </div>
-                </div></li>`;
-        }).join('');
+                </article>`).join('')}</div>`;
+        const icons = [...appsEl.querySelectorAll('.g-dockapp')];
+        const slides = [...appsEl.querySelectorAll('.g-slide')];
+        let at = -1, typing = 0, left = STAY, auto = !calm.matches, inView = false;
+
+        const finish = () => { clearInterval(typing); slides[at].querySelector('.g-app-cmd').textContent = cmdOf(apps[at]); };
+        function show(i) {
+            if (i === at) return;
+            if (at >= 0) finish();
+            at = i;
+            left = STAY;
+            icons.forEach((b, n) => { b.classList.toggle('is-on', n === i); b.setAttribute('aria-pressed', n === i); });
+            slides.forEach((s, n) => { s.classList.toggle('is-on', n === i); s.inert = n !== i; });
+            if (!calm.matches) {
+                const code = slides[i].querySelector('.g-app-cmd'), text = cmdOf(apps[i]);
+                let n = 0;
+                code.textContent = '';
+                typing = setInterval(() => { code.textContent = text.slice(0, ++n); if (n >= text.length) clearInterval(typing); }, 28);
+            }
+            if (apps[i].desk === 'drift') warp(slides[i]);
+        }
+        const setAuto = (on) => { auto = on; appsEl.classList.toggle('is-auto', on); };
+        setAuto(auto);
+        icons.forEach((b, i) => b.addEventListener('click', () => { setAuto(false); show(i); }));
+
+        const stage = appsEl.querySelector('.g-stage');
+        const waiting = () => document.hidden || !inView || appsEl.matches(':hover') || appsEl.contains(document.activeElement);
+        new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 }).observe(stage);
+        setInterval(() => {
+            if (!auto) return;
+            const w = waiting();
+            appsEl.classList.toggle('is-waiting', w);
+            if (!w && (left -= 250) <= 0) show((at + 1) % apps.length);
+        }, 250);
+
+        // The window leans toward the pointer
+        stage.addEventListener('pointermove', (e) => {
+            if (calm.matches || e.pointerType !== 'mouse') return;
+            const r = stage.getBoundingClientRect();
+            stage.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 12}deg`);
+            stage.style.setProperty('--rx', `${(0.5 - ((e.clientY - r.top) / r.height)) * 9}deg`);
+        });
+        stage.addEventListener('pointerleave', () => { stage.style.removeProperty('--rx'); stage.style.removeProperty('--ry'); });
+
+        // %drift's own warp scene (its desk/web/app.js), small: runs only while its slide is up and in view
+        function warp(slide) {
+            if (calm.matches) return;
+            const body = slide.querySelector('.g-win-body');
+            let cv = body.querySelector('canvas');
+            if (!cv) { cv = document.createElement('canvas'); cv.width = 600; cv.height = 375; body.append(cv); }
+            const c = cv.getContext('2d'), w = cv.width, h = cv.height, k = h * 0.55;
+            const rand = (a, b) => a + Math.random() * (b - a);
+            const spawn = (far) => ({ x: rand(-1, 1), y: rand(-1, 1), z: far ? rand(0.05, 1) : 1, h: rand(190, 270) });
+            const stars = Array.from({ length: 260 }, () => spawn(true));
+            let last = performance.now(), t = 6;
+            c.fillStyle = '#000';
+            c.fillRect(0, 0, w, h);
+            requestAnimationFrame(function frame(now) {
+                if (!slide.classList.contains('is-on')) return;
+                requestAnimationFrame(frame);
+                const dt = Math.min(0.05, (now - last) / 1000);
+                last = now;
+                if (!inView) return;
+                t += dt;
+                const ph = (t % 10) / 10, surge = ph > 0.72 ? Math.sin(((ph - 0.72) / 0.28) * Math.PI) ** 2 : 0;
+                c.globalCompositeOperation = 'source-over';
+                c.fillStyle = `rgba(0,0,8,${0.38 - surge * 0.3})`;
+                c.fillRect(0, 0, w, h);
+                c.globalCompositeOperation = 'lighter';
+                c.lineCap = 'round';
+                stars.forEach((s, i) => {
+                    const z = s.z;
+                    s.z -= (0.22 + surge * 2.4) * dt;
+                    const x = w / 2 + (s.x / s.z) * k, y = h / 2 + (s.y / s.z) * k;
+                    if (s.z <= 0.02 || x < -50 || x > w + 50 || y < -50 || y > h + 50) { stars[i] = spawn(false); return; }
+                    c.strokeStyle = `hsla(${s.h + t * 4},${70 + surge * 30}%,${62 + surge * 25}%,${Math.min(1, (1 - s.z) * 1.5)})`;
+                    c.lineWidth = Math.max(0.6, (1 - s.z) * 2.4);
+                    c.beginPath();
+                    c.moveTo(w / 2 + (s.x / z) * k, h / 2 + (s.y / z) * k);
+                    c.lineTo(x, y);
+                    c.stroke();
+                });
+            });
+        }
+
         appsEl.addEventListener('click', async (e) => {
             const b = e.target.closest('.g-app-copy');
             if (!b) return;
+            finish();
             let ok = false;
             try { await navigator.clipboard.writeText(b.dataset.cmd); ok = true; } catch (_) {
                 // No clipboard access (an old browser, a blocked frame): select the command so it can be copied by hand
-                const code = b.parentElement.querySelector('.g-app-cmd');
-                const range = document.createRange();
-                range.selectNodeContents(code);
-                const sel = getSelection();
-                sel.removeAllRanges();
-                sel.addRange(range);
+                getSelection().selectAllChildren(b.closest('.g-slide').querySelector('.g-app-cmd'));
             }
             b.textContent = ok ? 'COPIED' : 'SELECTED';
             b.classList.toggle('is-done', ok);
-            setTimeout(() => { b.textContent = 'COPY'; b.classList.remove('is-done'); }, 1600);
+            setTimeout(() => { b.textContent = 'COPY INSTALL'; b.classList.remove('is-done'); }, 1600);
         });
-    }
+        show(0);
+    })();
 
     // ---------- Log: what changed, newest first ----------
     const log = [];

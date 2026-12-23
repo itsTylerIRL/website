@@ -260,7 +260,7 @@
             } catch (_) { return; }
         }
         // DeepDish: the newest push across what's on the rack
-        const RACK = ['radgotchi', 'digiflip', 'middle-management', 'sextant', 'chibi', 'iron'];
+        const RACK = ['radgotchi', 'digiflip', 'middle-management', 'vantage', 'shortwave', 'sextant', 'drift', 'chibi', 'iron'];
         const rack = RACK.filter((n) => repos[n]).sort((a, b) => new Date(repos[b].pushed) - new Date(repos[a].pushed));
         if (rack.length) {
             const n = rack[0];

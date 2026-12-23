@@ -1137,7 +1137,8 @@ footer.g-statusbar a.g-ticker-item:hover { color: #fff; }
        room to the panels under it instead of empty space */
     /* Results is as tall as its list (shrinking, and scrolling, only when the column runs out); not max-height:
        max-content, which Safari resolves to next to nothing in a flex column */
-    .g-results-pane { flex: 0 1 auto; min-height: 0; }
+    /* ...and it keeps a few rows in view: a previewed page's panels under it give way first */
+    .g-results-pane { flex: 0 1 auto; min-height: 16vh; }
     .g-results {
         flex: 1 1 auto;
         min-height: 0;
@@ -2655,6 +2656,20 @@ html.sys-calm *::after {
 .g-ship-switch[aria-checked="true"] { color: #bd93f9; border-color: rgba(189, 147, 249, 0.6); box-shadow: 0 0 12px rgba(189, 147, 249, 0.2); }
 .g-ship-switch[aria-checked="true"] i { background: rgba(189, 147, 249, 0.35); }
 .g-ship-switch[aria-checked="true"] i::after { transform: translateX(12px); background: #bd93f9; }
+/* A ship with its own title and tray bars (OBJECTS shipFull) gets the whole main panel */
+.g-ship-switch[hidden] { display: none; }
+.g-topbar .g-ship-switch { flex: none; }
+.is-ship-full .g-objhead,
+.is-ship-full .g-preview-pane > .g-panel-title { display: none; }
+.g-ship-fs { padding: 0 10px; }
+.g-ship-fs svg { width: 11px; height: 11px; }
+.g-topbar .g-ship-switch + .g-ship-fs { margin-left: -10px; }
+.g-preview:fullscreen { width: 100vw; height: 100vh; min-height: 0; border-radius: 0; background: #000; box-shadow: none; }
+/* Phones: the switch takes the classification tag's place, so the top bar keeps its row */
+@media (max-width: 899px) {
+    .is-ship-full .g-topbar .g-classif,
+    .g-topbar .g-ship-fs { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
     .g-ship-switch, .g-ship-switch i, .g-ship-switch i::after { transition: none; }
 }
@@ -2662,13 +2677,15 @@ html.sys-calm *::after {
 /* ---------- DigiFlip panel (js/pet-panel.js) ----------
    Right column, under the Object Explorer: your pet in a small frame (pages/pet.html), with [EXPAND] to open
    DigiFlip in the workspace; hidden while DigiFlip itself is in the preview. The title glows orange while the pet's call light is on. */
-.g-petpane { flex: none; --embed-from: 14px; }
+.g-petpane { flex: none; --embed-from: 14px; container-type: inline-size; }
 .g-petpane.is-entering { animation: g-embed-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .g-petpane.is-leaving { animation: g-embed-out 0.18s ease-in forwards; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
     .g-petpane.is-entering, .g-petpane.is-leaving { animation: none; }
 }
-.g-petbox { height: 158px; position: relative; }
+/* As tall as the pet's 2:1 screen needs to run the full width: (width - 20px side padding) / 2, plus 48px of
+   controls and padding (pages/pet.html); capped where the column is wide */
+.g-petbox { height: min(50cqw + 38px, 270px); position: relative; }
 .g-pet-frame { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: dark; }
 .g-petpane[hidden] { display: none; }
 .g-petpane-right { display: inline-flex; align-items: baseline; gap: 10px; }
